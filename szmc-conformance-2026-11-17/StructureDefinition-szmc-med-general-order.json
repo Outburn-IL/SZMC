@@ -1,0 +1,298 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "szmc-med-general-order",
+  "url": "http://fhir.szmc.org.il/StructureDefinition/szmc-med-general-order",
+  "name": "SzmcMedicationRequestGeneralOrder",
+  "title": "SZMC Inpatient Medication Order - general (MedicationRequest)",
+  "status": "draft",
+  "publisher": "Shaare Zedek Medical Center",
+  "description": "General medication order during hospitalization",
+  "fhirVersion": "4.0.1",
+  "kind": "resource",
+  "abstract": false,
+  "type": "MedicationRequest",
+  "baseDefinition": "http://hdp.fhir.health.gov.il/StructureDefinition/il-hdp-medication-request",
+  "derivation": "constraint",
+  "differential": {
+    "element": [
+      {
+        "id": "MedicationRequest.extension:orderApproval",
+        "path": "MedicationRequest.extension",
+        "sliceName": "orderApproval",
+        "min": 0,
+        "max": "*",
+        "type": [
+          {
+            "code": "Extension",
+            "profile": [
+              "http://fhir.szmc.org.il/StructureDefinition/orderApproval"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "MedicationRequest.identifier.type.coding.system",
+        "path": "MedicationRequest.identifier.type.coding.system",
+        "patternUri": "http://fhir.health.gov.il/cs/il-core-identifier-type"
+      },
+      {
+        "id": "MedicationRequest.identifier.type.coding.code",
+        "path": "MedicationRequest.identifier.type.coding.code",
+        "patternCode": "strong-id"
+      },
+      {
+        "id": "MedicationRequest.identifier.type.coding.display",
+        "path": "MedicationRequest.identifier.type.coding.display",
+        "patternString": "Strong Identifier"
+      },
+      {
+        "id": "MedicationRequest.identifier.system",
+        "path": "MedicationRequest.identifier.system",
+        "patternUri": "http://fhir.szmc.org.il/identifier/inpatient-order"
+      },
+      {
+        "id": "MedicationRequest.statusReason.coding.system",
+        "path": "MedicationRequest.statusReason.coding.system",
+        "patternUri": "http://fhir.szmc.org.il/CodeSystem/azma-orderEndReason"
+      },
+      {
+        "id": "MedicationRequest.category:il-core",
+        "path": "MedicationRequest.category",
+        "sliceName": "il-core"
+      },
+      {
+        "id": "MedicationRequest.category:il-core.coding.code",
+        "path": "MedicationRequest.category.coding.code",
+        "patternCode": "inpatient"
+      },
+      {
+        "id": "MedicationRequest.category:il-core.coding.display",
+        "path": "MedicationRequest.category.coding.display",
+        "patternString": "Inpatient"
+      },
+      {
+        "id": "MedicationRequest.medication[x]",
+        "path": "MedicationRequest.medication[x]",
+        "slicing": {
+          "discriminator": [
+            {
+              "type": "type",
+              "path": "$this"
+            }
+          ],
+          "ordered": false,
+          "rules": "open"
+        }
+      },
+      {
+        "id": "MedicationRequest.medication[x]:medicationCodeableConcept",
+        "path": "MedicationRequest.medication[x]",
+        "sliceName": "medicationCodeableConcept",
+        "type": [
+          {
+            "code": "CodeableConcept"
+          }
+        ]
+      },
+      {
+        "id": "MedicationRequest.medication[x]:medicationCodeableConcept.coding",
+        "path": "MedicationRequest.medication[x].coding",
+        "slicing": {
+          "discriminator": [
+            {
+              "type": "value",
+              "path": "system"
+            }
+          ],
+          "rules": "open"
+        }
+      },
+      {
+        "id": "MedicationRequest.medication[x]:medicationCodeableConcept.coding:azma",
+        "path": "MedicationRequest.medication[x].coding",
+        "sliceName": "azma",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "MedicationRequest.medication[x]:medicationCodeableConcept.coding:azma.system",
+        "path": "MedicationRequest.medication[x].coding.system",
+        "min": 1,
+        "patternUri": "http://fhir.szmc.org.il/CodeSystem/azma-drug"
+      },
+      {
+        "id": "MedicationRequest.medication[x]:medicationCodeableConcept.coding:azma.code",
+        "path": "MedicationRequest.medication[x].coding.code",
+        "min": 1
+      },
+      {
+        "id": "MedicationRequest.medication[x]:medicationCodeableConcept.coding:snomed",
+        "path": "MedicationRequest.medication[x].coding",
+        "sliceName": "snomed",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "MedicationRequest.medication[x]:medicationCodeableConcept.coding:snomed.system",
+        "path": "MedicationRequest.medication[x].coding.system",
+        "patternUri": "http://snomed.info/sct"
+      },
+      {
+        "id": "MedicationRequest.instantiatesUri.extension",
+        "path": "MedicationRequest.instantiatesUri.extension",
+        "slicing": {
+          "discriminator": [
+            {
+              "type": "value",
+              "path": "url"
+            }
+          ],
+          "rules": "open"
+        }
+      },
+      {
+        "id": "MedicationRequest.instantiatesUri.extension:protocolName",
+        "path": "MedicationRequest.instantiatesUri.extension",
+        "sliceName": "protocolName",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "Extension",
+            "profile": [
+              "http://fhir.szmc.org.il/StructureDefinition/protocolName"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "MedicationRequest.courseOfTherapyType.coding.system",
+        "path": "MedicationRequest.courseOfTherapyType.coding.system",
+        "patternUri": "http://terminology.hl7.org/CodeSystem/medicationrequest-course-of-therapy"
+      },
+      {
+        "id": "MedicationRequest.courseOfTherapyType.coding.code",
+        "path": "MedicationRequest.courseOfTherapyType.coding.code",
+        "patternCode": "acute"
+      },
+      {
+        "id": "MedicationRequest.courseOfTherapyType.coding.display",
+        "path": "MedicationRequest.courseOfTherapyType.coding.display",
+        "patternString": "Short course (acute) therapy"
+      },
+      {
+        "id": "MedicationRequest.dosageInstruction.extension:way-of-giving",
+        "path": "MedicationRequest.dosageInstruction.extension",
+        "sliceName": "way-of-giving",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "Extension",
+            "profile": [
+              "http://fhir.szmc.org.il/StructureDefinition/dosageWayOfGiving"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "MedicationRequest.dosageInstruction.site.coding.system",
+        "path": "MedicationRequest.dosageInstruction.site.coding.system",
+        "patternUri": "http://snomed.info/sct"
+      },
+      {
+        "id": "MedicationRequest.dosageInstruction.route.coding",
+        "path": "MedicationRequest.dosageInstruction.route.coding",
+        "slicing": {
+          "discriminator": [
+            {
+              "type": "value",
+              "path": "system"
+            }
+          ],
+          "rules": "open"
+        }
+      },
+      {
+        "id": "MedicationRequest.dosageInstruction.route.coding:snomed",
+        "path": "MedicationRequest.dosageInstruction.route.coding",
+        "sliceName": "snomed",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "MedicationRequest.dosageInstruction.route.coding:snomed.system",
+        "path": "MedicationRequest.dosageInstruction.route.coding.system",
+        "patternUri": "http://snomed.info/sct"
+      },
+      {
+        "id": "MedicationRequest.dosageInstruction.method.coding.system",
+        "path": "MedicationRequest.dosageInstruction.method.coding.system",
+        "patternUri": "http://snomed.info/sct"
+      },
+      {
+        "id": "MedicationRequest.dosageInstruction.doseAndRate.type.coding.system",
+        "path": "MedicationRequest.dosageInstruction.doseAndRate.type.coding.system",
+        "patternUri": "http://terminology.hl7.org/CodeSystem/dose-rate-type"
+      },
+      {
+        "id": "MedicationRequest.dosageInstruction.doseAndRate.dose[x]",
+        "path": "MedicationRequest.dosageInstruction.doseAndRate.dose[x]",
+        "slicing": {
+          "discriminator": [
+            {
+              "type": "type",
+              "path": "$this"
+            }
+          ],
+          "ordered": false,
+          "rules": "open"
+        }
+      },
+      {
+        "id": "MedicationRequest.dosageInstruction.doseAndRate.dose[x]:doseQuantity",
+        "path": "MedicationRequest.dosageInstruction.doseAndRate.dose[x]",
+        "sliceName": "doseQuantity",
+        "type": [
+          {
+            "code": "Quantity"
+          }
+        ]
+      },
+      {
+        "id": "MedicationRequest.dosageInstruction.doseAndRate.dose[x]:doseQuantity.system",
+        "path": "MedicationRequest.dosageInstruction.doseAndRate.dose[x].system",
+        "patternUri": "http://unitsofmeasure.org"
+      },
+      {
+        "id": "MedicationRequest.dosageInstruction.doseAndRate.rate[x]",
+        "path": "MedicationRequest.dosageInstruction.doseAndRate.rate[x]",
+        "slicing": {
+          "discriminator": [
+            {
+              "type": "type",
+              "path": "$this"
+            }
+          ],
+          "ordered": false,
+          "rules": "open"
+        }
+      },
+      {
+        "id": "MedicationRequest.dosageInstruction.doseAndRate.rate[x]:rateQuantity",
+        "path": "MedicationRequest.dosageInstruction.doseAndRate.rate[x]",
+        "sliceName": "rateQuantity",
+        "type": [
+          {
+            "code": "Quantity"
+          }
+        ]
+      },
+      {
+        "id": "MedicationRequest.dosageInstruction.doseAndRate.rate[x]:rateQuantity.system",
+        "path": "MedicationRequest.dosageInstruction.doseAndRate.rate[x].system",
+        "patternUri": "http://unitsofmeasure.org"
+      }
+    ]
+  }
+}

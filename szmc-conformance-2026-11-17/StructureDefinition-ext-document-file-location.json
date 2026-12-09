@@ -1,0 +1,109 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "ext-document-file-location",
+  "url": "http://fhir.szmc.org.il/StructureDefinition/ext-document-file-location",
+  "name": "ExtDocumentFileLocation",
+  "title": "ext-document-file-location",
+  "status": "draft",
+  "publisher": "Shaare Zedek Medical Center",
+  "description": "Where the file is: the files service's table id and the file GUID. The file is not copied into FHIR; the server uses these to fetch it",
+  "fhirVersion": "4.0.1",
+  "kind": "complex-type",
+  "abstract": false,
+  "context": [
+    {
+      "type": "element",
+      "expression": "DocumentReference.content.attachment.data"
+    }
+  ],
+  "type": "Extension",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Extension",
+  "derivation": "constraint",
+  "differential": {
+    "element": [
+      {
+        "id": "Extension",
+        "path": "Extension",
+        "short": "ext-document-file-location",
+        "definition": "Where the file is: the files service's table id and the file GUID. The file is not copied into FHIR; the server uses these to fetch it"
+      },
+      {
+        "id": "Extension.extension",
+        "path": "Extension.extension",
+        "slicing": {
+          "discriminator": [
+            {
+              "type": "value",
+              "path": "url"
+            }
+          ],
+          "rules": "open"
+        }
+      },
+      {
+        "id": "Extension.extension:guid",
+        "path": "Extension.extension",
+        "sliceName": "guid",
+        "min": 1,
+        "max": "1"
+      },
+      {
+        "id": "Extension.extension:guid.extension",
+        "path": "Extension.extension.extension",
+        "max": "0"
+      },
+      {
+        "id": "Extension.extension:guid.url",
+        "path": "Extension.extension.url",
+        "fixedUri": "guid"
+      },
+      {
+        "id": "Extension.extension:guid.value[x]",
+        "path": "Extension.extension.value[x]",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "min": 1
+      },
+      {
+        "id": "Extension.extension:tableId",
+        "path": "Extension.extension",
+        "sliceName": "tableId",
+        "min": 1,
+        "max": "1"
+      },
+      {
+        "id": "Extension.extension:tableId.extension",
+        "path": "Extension.extension.extension",
+        "max": "0"
+      },
+      {
+        "id": "Extension.extension:tableId.url",
+        "path": "Extension.extension.url",
+        "fixedUri": "tableId"
+      },
+      {
+        "id": "Extension.extension:tableId.value[x]",
+        "path": "Extension.extension.value[x]",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "min": 1
+      },
+      {
+        "id": "Extension.url",
+        "path": "Extension.url",
+        "fixedUri": "http://fhir.szmc.org.il/StructureDefinition/ext-document-file-location"
+      },
+      {
+        "id": "Extension.value[x]",
+        "path": "Extension.value[x]",
+        "max": "0"
+      }
+    ]
+  }
+}

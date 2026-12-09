@@ -1,0 +1,93 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "szmc-summary-document",
+  "url": "http://fhir.szmc.org.il/StructureDefinition/szmc-summary-document",
+  "name": "SzmcDocumentReferenceSummary",
+  "title": "SZMC Visit Summary (DocumentReference)",
+  "status": "draft",
+  "publisher": "Shaare Zedek Medical Center",
+  "description": "Discharge letters (ED, inpatient) and ambulatory visit summaries as DocumentReference; the file stays in SZMC and is fetched from the files service",
+  "fhirVersion": "4.0.1",
+  "kind": "resource",
+  "abstract": false,
+  "type": "DocumentReference",
+  "baseDefinition": "http://hdp.fhir.health.gov.il/StructureDefinition/il-hdp-document-reference",
+  "derivation": "constraint",
+  "differential": {
+    "element": [
+      {
+        "id": "DocumentReference.identifier.type.coding.system",
+        "path": "DocumentReference.identifier.type.coding.system",
+        "patternUri": "http://fhir.health.gov.il/cs/il-core-identifier-type"
+      },
+      {
+        "id": "DocumentReference.identifier.type.coding.code",
+        "path": "DocumentReference.identifier.type.coding.code",
+        "patternCode": "strong-id"
+      },
+      {
+        "id": "DocumentReference.identifier.type.coding.display",
+        "path": "DocumentReference.identifier.type.coding.display",
+        "patternString": "Strong Identifier"
+      },
+      {
+        "id": "DocumentReference.identifier.system",
+        "path": "DocumentReference.identifier.system",
+        "patternUri": "http://fhir.szmc.org.il/identifier/azma-summary"
+      },
+      {
+        "id": "DocumentReference.status",
+        "path": "DocumentReference.status",
+        "patternCode": "current"
+      },
+      {
+        "id": "DocumentReference.docStatus",
+        "path": "DocumentReference.docStatus",
+        "patternCode": "final"
+      },
+      {
+        "id": "DocumentReference.type.coding.system",
+        "path": "DocumentReference.type.coding.system",
+        "patternUri": "http://loinc.org"
+      },
+      {
+        "id": "DocumentReference.type.coding.code",
+        "path": "DocumentReference.type.coding.code",
+        "patternCode": "18842-5"
+      },
+      {
+        "id": "DocumentReference.type.coding.display",
+        "path": "DocumentReference.type.coding.display",
+        "patternString": "Discharge summary"
+      },
+      {
+        "id": "DocumentReference.content.attachment.data.extension",
+        "path": "DocumentReference.content.attachment.data.extension",
+        "slicing": {
+          "discriminator": [
+            {
+              "type": "value",
+              "path": "url"
+            }
+          ],
+          "rules": "open"
+        }
+      },
+      {
+        "id": "DocumentReference.content.attachment.data.extension:fileLocation",
+        "path": "DocumentReference.content.attachment.data.extension",
+        "sliceName": "fileLocation",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "Extension",
+            "profile": [
+              "http://fhir.szmc.org.il/StructureDefinition/ext-document-file-location"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

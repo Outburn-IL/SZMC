@@ -1,0 +1,19 @@
+{
+  "resourceType": "CodeSystem",
+  "id": "azma-dosage-flags",
+  "url": "http://fhir.szmc.org.il/CodeSystem/azma-dosage-flags",
+  "name": "AzmaDosageFlags",
+  "title": "AZMA dosage flags",
+  "status": "draft",
+  "publisher": "Shaare Zedek Medical Center",
+  "language": "he",
+  "caseSensitive": true,
+  "content": "complete",
+  "count": 1,
+  "concept": [
+    {
+      "code": "dose-by-levels",
+      "display": "מינון לפי רמות"
+    }
+  ]
+}

@@ -1,0 +1,238 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "recordedSetting",
+  "url": "http://fhir.szmc.org.il/StructureDefinition/recordedSetting",
+  "name": "RecordedSetting",
+  "title": "recordedSetting",
+  "status": "draft",
+  "publisher": "Shaare Zedek Medical Center",
+  "description": "Who documented the home medication and in which documentation: the recording user, physician vs nurse admission, and in pre-op documentation physician vs anesthesiologist",
+  "fhirVersion": "4.0.1",
+  "kind": "complex-type",
+  "abstract": false,
+  "context": [
+    {
+      "type": "element",
+      "expression": "MedicationStatement"
+    }
+  ],
+  "type": "Extension",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Extension",
+  "derivation": "constraint",
+  "differential": {
+    "element": [
+      {
+        "id": "Extension",
+        "path": "Extension",
+        "short": "recordedSetting",
+        "definition": "Who documented the home medication and in which documentation: the recording user, physician vs nurse admission, and in pre-op documentation physician vs anesthesiologist"
+      },
+      {
+        "id": "Extension.extension",
+        "path": "Extension.extension",
+        "slicing": {
+          "discriminator": [
+            {
+              "type": "value",
+              "path": "url"
+            }
+          ],
+          "rules": "open"
+        }
+      },
+      {
+        "id": "Extension.extension:admissionType",
+        "path": "Extension.extension",
+        "sliceName": "admissionType",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "Extension.extension:admissionType.extension",
+        "path": "Extension.extension.extension",
+        "max": "0"
+      },
+      {
+        "id": "Extension.extension:admissionType.url",
+        "path": "Extension.extension.url",
+        "fixedUri": "admissionType"
+      },
+      {
+        "id": "Extension.extension:admissionType.value[x]",
+        "path": "Extension.extension.value[x]",
+        "type": [
+          {
+            "code": "CodeableConcept"
+          }
+        ],
+        "min": 1
+      },
+      {
+        "id": "Extension.extension:admissionType.value[x].coding",
+        "path": "Extension.extension.value[x].coding",
+        "slicing": {
+          "discriminator": [
+            {
+              "type": "value",
+              "path": "system"
+            }
+          ],
+          "rules": "open"
+        }
+      },
+      {
+        "id": "Extension.extension:admissionType.value[x].coding:azma",
+        "path": "Extension.extension.value[x].coding",
+        "sliceName": "azma",
+        "max": "1"
+      },
+      {
+        "id": "Extension.extension:admissionType.value[x].coding:azma.system",
+        "path": "Extension.extension.value[x].coding.system",
+        "min": 1,
+        "patternUri": "http://fhir.szmc.org.il/CodeSystem/azma-admissionType"
+      },
+      {
+        "id": "Extension.extension:admissionType.value[x].coding:azma.code",
+        "path": "Extension.extension.value[x].coding.code",
+        "min": 1
+      },
+      {
+        "id": "Extension.extension:admissionType.value[x].coding:loinc",
+        "path": "Extension.extension.value[x].coding",
+        "sliceName": "loinc",
+        "max": "1"
+      },
+      {
+        "id": "Extension.extension:admissionType.value[x].coding:loinc.system",
+        "path": "Extension.extension.value[x].coding.system",
+        "min": 1,
+        "patternUri": "http://loinc.org"
+      },
+      {
+        "id": "Extension.extension:admissionType.value[x].coding:loinc.code",
+        "path": "Extension.extension.value[x].coding.code",
+        "min": 1
+      },
+      {
+        "id": "Extension.extension:preOpPhysicianRole",
+        "path": "Extension.extension",
+        "sliceName": "preOpPhysicianRole",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "Extension.extension:preOpPhysicianRole.extension",
+        "path": "Extension.extension.extension",
+        "max": "0"
+      },
+      {
+        "id": "Extension.extension:preOpPhysicianRole.url",
+        "path": "Extension.extension.url",
+        "fixedUri": "preOpPhysicianRole"
+      },
+      {
+        "id": "Extension.extension:preOpPhysicianRole.value[x]",
+        "path": "Extension.extension.value[x]",
+        "type": [
+          {
+            "code": "CodeableConcept"
+          }
+        ],
+        "min": 1
+      },
+      {
+        "id": "Extension.extension:preOpPhysicianRole.value[x].coding",
+        "path": "Extension.extension.value[x].coding",
+        "slicing": {
+          "discriminator": [
+            {
+              "type": "value",
+              "path": "system"
+            }
+          ],
+          "rules": "open"
+        }
+      },
+      {
+        "id": "Extension.extension:preOpPhysicianRole.value[x].coding:azma",
+        "path": "Extension.extension.value[x].coding",
+        "sliceName": "azma",
+        "max": "1"
+      },
+      {
+        "id": "Extension.extension:preOpPhysicianRole.value[x].coding:azma.system",
+        "path": "Extension.extension.value[x].coding.system",
+        "min": 1,
+        "patternUri": "http://fhir.szmc.org.il/CodeSystem/azma-preOpPhysicianRole"
+      },
+      {
+        "id": "Extension.extension:preOpPhysicianRole.value[x].coding:azma.code",
+        "path": "Extension.extension.value[x].coding.code",
+        "min": 1
+      },
+      {
+        "id": "Extension.extension:preOpPhysicianRole.value[x].coding:snomed",
+        "path": "Extension.extension.value[x].coding",
+        "sliceName": "snomed",
+        "max": "1"
+      },
+      {
+        "id": "Extension.extension:preOpPhysicianRole.value[x].coding:snomed.system",
+        "path": "Extension.extension.value[x].coding.system",
+        "min": 1,
+        "patternUri": "http://snomed.info/sct"
+      },
+      {
+        "id": "Extension.extension:preOpPhysicianRole.value[x].coding:snomed.code",
+        "path": "Extension.extension.value[x].coding.code",
+        "min": 1
+      },
+      {
+        "id": "Extension.extension:recorder",
+        "path": "Extension.extension",
+        "sliceName": "recorder",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "Extension.extension:recorder.extension",
+        "path": "Extension.extension.extension",
+        "max": "0"
+      },
+      {
+        "id": "Extension.extension:recorder.url",
+        "path": "Extension.extension.url",
+        "fixedUri": "recorder"
+      },
+      {
+        "id": "Extension.extension:recorder.value[x]",
+        "path": "Extension.extension.value[x]",
+        "type": [
+          {
+            "code": "Reference",
+            "targetProfile": [
+              "http://hl7.org/fhir/StructureDefinition/PractitionerRole"
+            ]
+          }
+        ],
+        "min": 1
+      },
+      {
+        "id": "Extension.extension:recorder.value[x].reference",
+        "path": "Extension.extension.value[x].reference",
+        "min": 1
+      },
+      {
+        "id": "Extension.url",
+        "path": "Extension.url",
+        "fixedUri": "http://fhir.szmc.org.il/StructureDefinition/recordedSetting"
+      },
+      {
+        "id": "Extension.value[x]",
+        "path": "Extension.value[x]",
+        "max": "0"
+      }
+    ]
+  }
+}

@@ -62,7 +62,7 @@ Description: "Example of an internal medicine department within SZMC"
 
 * type[moh-department-type].coding.system = $department-type-moh
 * type[moh-department-type].coding.code = #10000
-* type[moh-department-type].coding.display = "אשפוז - פנימית"
+* type[moh-department-type].coding.display = "פנימית"
 
 * type.coding[szmc-dep].system = "http://fhir.szmc.org.il/cs/dept-id"
 * type.coding[szmc-dep].code = #101

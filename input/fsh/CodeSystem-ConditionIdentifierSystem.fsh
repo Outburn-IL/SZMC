@@ -8,3 +8,4 @@ Description: "CodeSystem for SZMC Condition identifier systems"
 * ^content = #complete
 * #hospital-condition "Hospital Condition Identifier" "Identifier for hospital conditions"
 * #surgery-condition "Surgery Condition Identifier" "Identifier for surgery conditions"
+* insert ConformanceMetadata

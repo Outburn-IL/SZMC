@@ -40,15 +40,15 @@ Description: "SZMC Patient profile based on the ILCore Patient profile"
 * extension[nationality].extension[code].valueCodeableConcept.coding.code 0..1
 * extension[nationality].extension[code].valueCodeableConcept.coding.display 0..1
 
+* identifier contains
+   tmp 0..* and
+   baby 0..*
+
 * identifier[ppn].type.coding.system.extension 0..1
 * identifier[ppn].type.coding.system.extension.url 1..1
 * identifier[ppn].type.coding.system.extension.url = "http://hl7.org/fhir/StructureDefinition/data-absent-reason" (exactly)
 * identifier[ppn].type.coding.system.extension.valueCode 1..1
 * identifier[ppn].type.coding.system.extension.valueCode = #unknown
-
-* identifier contains
-   tmp 0..* and
-   baby 0..*
 
 * identifier[tmp] ^short = "Temporary Patient Identifier"
 * identifier[tmp] ^definition = "Temporary patient identifier used for unidentified patients"
@@ -61,3 +61,4 @@ Description: "SZMC Patient profile based on the ILCore Patient profile"
 * identifier[baby].system = "http://fhir.szmc.org.il/identifier/baby-patient" (exactly)
 * identifier[baby].value 1..1
 * identifier[baby].value ^short = "Baby patient ID value"
+* insert ConformanceMetadata

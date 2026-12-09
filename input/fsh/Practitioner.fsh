@@ -11,6 +11,9 @@ Description: "Szmc Practitioner profile, based on the ILCore Practitioner profil
 * identifier[enc-id].system 1..1
 * identifier[enc-id].system = "http://fhir.szmc.org.il/identifier/enc-id" (exactly)
 * identifier[enc-id].value 1..1
+* identifier[enc-id].type 1..1
+  * coding.system = $il-core-id-type (exactly)
+  * coding.code = #strong-id (exactly)
 * identifier[user-id].type 0..1
 * identifier[user-id].type.coding.system 0..1
 * identifier[user-id].type.coding.system = "http://terminology.hl7.org/CodeSystem/v2-0203" (exactly)
@@ -37,3 +40,4 @@ Description: "Szmc Practitioner profile, based on the ILCore Practitioner profil
 * identifier[tmp].system 1..1
 * identifier[tmp].system = "http://fhir.szmc.org.il/identifier/temp-practitioner" (exactly)
 * identifier[tmp].value 1..1
+* insert ConformanceMetadata

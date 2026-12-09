@@ -1,0 +1,19 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "szmc-med-onco-order",
+  "url": "http://fhir.szmc.org.il/StructureDefinition/szmc-med-onco-order",
+  "name": "SzmcMedicationRequestOncoOrder",
+  "title": "SZMC Oncology Medication Order (MedicationRequest)",
+  "status": "draft",
+  "publisher": "Shaare Zedek Medical Center",
+  "description": "Oncology medication order during hospitalization",
+  "fhirVersion": "4.0.1",
+  "kind": "resource",
+  "abstract": false,
+  "type": "MedicationRequest",
+  "baseDefinition": "http://hdp.fhir.health.gov.il/StructureDefinition/il-hdp-medication-request",
+  "derivation": "constraint",
+  "differential": {
+    "element": []
+  }
+}

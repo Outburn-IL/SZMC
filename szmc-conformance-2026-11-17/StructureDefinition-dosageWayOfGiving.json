@@ -1,0 +1,73 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "dosageWayOfGiving",
+  "url": "http://fhir.szmc.org.il/StructureDefinition/dosageWayOfGiving",
+  "name": "DosageWayOfGiving",
+  "title": "dosageWayOfGiving",
+  "status": "draft",
+  "publisher": "Shaare Zedek Medical Center",
+  "description": "Local way of giving as recorded at SZMC",
+  "fhirVersion": "4.0.1",
+  "kind": "complex-type",
+  "abstract": false,
+  "context": [
+    {
+      "type": "element",
+      "expression": "MedicationRequest.dosageInstruction"
+    },
+    {
+      "type": "element",
+      "expression": "MedicationStatement.dosage"
+    }
+  ],
+  "type": "Extension",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Extension",
+  "derivation": "constraint",
+  "differential": {
+    "element": [
+      {
+        "id": "Extension",
+        "path": "Extension",
+        "short": "dosageWayOfGiving",
+        "definition": "Local way of giving as recorded at SZMC"
+      },
+      {
+        "id": "Extension.extension",
+        "path": "Extension.extension",
+        "max": "0"
+      },
+      {
+        "id": "Extension.url",
+        "path": "Extension.url",
+        "fixedUri": "http://fhir.szmc.org.il/StructureDefinition/dosageWayOfGiving"
+      },
+      {
+        "id": "Extension.value[x]",
+        "path": "Extension.value[x]",
+        "type": [
+          {
+            "code": "CodeableConcept"
+          }
+        ],
+        "min": 1
+      },
+      {
+        "id": "Extension.value[x].coding",
+        "path": "Extension.value[x].coding",
+        "min": 1,
+        "max": "1"
+      },
+      {
+        "id": "Extension.value[x].coding.system",
+        "path": "Extension.value[x].coding.system",
+        "min": 1,
+        "patternUri": "http://fhir.szmc.org.il/CodeSystem/azma-wayOfGiving"
+      },
+      {
+        "id": "Extension.value[x].coding.code",
+        "path": "Extension.value[x].coding.code",
+        "min": 1
+      }
+    ]
+  }
+}

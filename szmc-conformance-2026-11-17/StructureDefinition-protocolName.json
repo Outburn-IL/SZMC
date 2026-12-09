@@ -1,0 +1,52 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "protocolName",
+  "url": "http://fhir.szmc.org.il/StructureDefinition/protocolName",
+  "name": "ProtocolName",
+  "title": "protocolName",
+  "status": "draft",
+  "publisher": "Shaare Zedek Medical Center",
+  "description": "Name of the medication protocol the order was derived from, carried beside the protocol URI rather than inside it. Used when the source holds both a protocol code and a name.",
+  "fhirVersion": "4.0.1",
+  "kind": "complex-type",
+  "abstract": false,
+  "context": [
+    {
+      "type": "element",
+      "expression": "MedicationRequest.instantiatesUri"
+    }
+  ],
+  "type": "Extension",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Extension",
+  "derivation": "constraint",
+  "differential": {
+    "element": [
+      {
+        "id": "Extension",
+        "path": "Extension",
+        "short": "protocolName",
+        "definition": "Name of the medication protocol the order was derived from, carried beside the protocol URI rather than inside it. Used when the source holds both a protocol code and a name."
+      },
+      {
+        "id": "Extension.extension",
+        "path": "Extension.extension",
+        "max": "0"
+      },
+      {
+        "id": "Extension.url",
+        "path": "Extension.url",
+        "fixedUri": "http://fhir.szmc.org.il/StructureDefinition/protocolName"
+      },
+      {
+        "id": "Extension.value[x]",
+        "path": "Extension.value[x]",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "min": 1
+      }
+    ]
+  }
+}

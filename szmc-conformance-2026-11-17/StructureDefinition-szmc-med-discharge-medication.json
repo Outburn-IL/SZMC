@@ -1,0 +1,276 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "szmc-med-discharge-medication",
+  "url": "http://fhir.szmc.org.il/StructureDefinition/szmc-med-discharge-medication",
+  "name": "SzmcMedicationRequestDischargeMedication",
+  "title": "SZMC Discharge Medication (MedicationRequest: proposals and prescriptions)",
+  "status": "draft",
+  "publisher": "Shaare Zedek Medical Center",
+  "description": "Drug line of a discharge letter (AZMA fhir_historic_prescriptions): proposal until printed, then prescription; HDP medications bucket",
+  "fhirVersion": "4.0.1",
+  "kind": "resource",
+  "abstract": false,
+  "type": "MedicationRequest",
+  "baseDefinition": "http://hdp.fhir.health.gov.il/StructureDefinition/il-hdp-medication-request",
+  "derivation": "constraint",
+  "differential": {
+    "element": [
+      {
+        "id": "MedicationRequest.identifier.type.coding.system",
+        "path": "MedicationRequest.identifier.type.coding.system",
+        "patternUri": "http://fhir.health.gov.il/cs/il-core-identifier-type"
+      },
+      {
+        "id": "MedicationRequest.identifier.type.coding.code",
+        "path": "MedicationRequest.identifier.type.coding.code",
+        "patternCode": "strong-id"
+      },
+      {
+        "id": "MedicationRequest.identifier.type.coding.display",
+        "path": "MedicationRequest.identifier.type.coding.display",
+        "patternString": "Strong Identifier"
+      },
+      {
+        "id": "MedicationRequest.identifier.system",
+        "path": "MedicationRequest.identifier.system",
+        "patternUri": "http://fhir.szmc.org.il/identifier/discharge-medication"
+      },
+      {
+        "id": "MedicationRequest.category:il-core",
+        "path": "MedicationRequest.category",
+        "sliceName": "il-core"
+      },
+      {
+        "id": "MedicationRequest.category:il-core.coding.code",
+        "path": "MedicationRequest.category.coding.code",
+        "patternCode": "discharge"
+      },
+      {
+        "id": "MedicationRequest.category:il-core.coding.display",
+        "path": "MedicationRequest.category.coding.display",
+        "patternString": "Discharge"
+      },
+      {
+        "id": "MedicationRequest.medication[x]",
+        "path": "MedicationRequest.medication[x]",
+        "slicing": {
+          "discriminator": [
+            {
+              "type": "type",
+              "path": "$this"
+            }
+          ],
+          "ordered": false,
+          "rules": "open"
+        }
+      },
+      {
+        "id": "MedicationRequest.medication[x]:medicationCodeableConcept",
+        "path": "MedicationRequest.medication[x]",
+        "sliceName": "medicationCodeableConcept",
+        "type": [
+          {
+            "code": "CodeableConcept"
+          }
+        ]
+      },
+      {
+        "id": "MedicationRequest.medication[x]:medicationCodeableConcept.coding",
+        "path": "MedicationRequest.medication[x].coding",
+        "slicing": {
+          "discriminator": [
+            {
+              "type": "value",
+              "path": "system"
+            }
+          ],
+          "rules": "open"
+        }
+      },
+      {
+        "id": "MedicationRequest.medication[x]:medicationCodeableConcept.coding:azma",
+        "path": "MedicationRequest.medication[x].coding",
+        "sliceName": "azma",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "MedicationRequest.medication[x]:medicationCodeableConcept.coding:azma.system",
+        "path": "MedicationRequest.medication[x].coding.system",
+        "patternUri": "http://fhir.szmc.org.il/CodeSystem/azma-drug"
+      },
+      {
+        "id": "MedicationRequest.medication[x]:medicationCodeableConcept.coding:generic",
+        "path": "MedicationRequest.medication[x].coding",
+        "sliceName": "generic",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "MedicationRequest.medication[x]:medicationCodeableConcept.coding:generic.system",
+        "path": "MedicationRequest.medication[x].coding.system",
+        "patternUri": "http://fhir.szmc.org.il/CodeSystem/azma-generic"
+      },
+      {
+        "id": "MedicationRequest.medication[x]:medicationCodeableConcept.coding:snomed",
+        "path": "MedicationRequest.medication[x].coding",
+        "sliceName": "snomed",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "MedicationRequest.medication[x]:medicationCodeableConcept.coding:snomed.system",
+        "path": "MedicationRequest.medication[x].coding.system",
+        "patternUri": "http://snomed.info/sct"
+      },
+      {
+        "id": "MedicationRequest.dosageInstruction.extension:way-of-giving",
+        "path": "MedicationRequest.dosageInstruction.extension",
+        "sliceName": "way-of-giving",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "Extension",
+            "profile": [
+              "http://fhir.szmc.org.il/StructureDefinition/dosageWayOfGiving"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "MedicationRequest.dosageInstruction.additionalInstruction.coding",
+        "path": "MedicationRequest.dosageInstruction.additionalInstruction.coding",
+        "slicing": {
+          "discriminator": [
+            {
+              "type": "value",
+              "path": "system"
+            }
+          ],
+          "rules": "open"
+        }
+      },
+      {
+        "id": "MedicationRequest.dosageInstruction.additionalInstruction.coding:azma",
+        "path": "MedicationRequest.dosageInstruction.additionalInstruction.coding",
+        "sliceName": "azma",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "MedicationRequest.dosageInstruction.additionalInstruction.coding:azma.system",
+        "path": "MedicationRequest.dosageInstruction.additionalInstruction.coding.system",
+        "min": 1,
+        "patternUri": "http://fhir.szmc.org.il/CodeSystem/azma-dosage-flags"
+      },
+      {
+        "id": "MedicationRequest.dosageInstruction.additionalInstruction.coding:azma.code",
+        "path": "MedicationRequest.dosageInstruction.additionalInstruction.coding.code",
+        "min": 1,
+        "patternCode": "dose-by-levels"
+      },
+      {
+        "id": "MedicationRequest.dosageInstruction.additionalInstruction.coding:azma.display",
+        "path": "MedicationRequest.dosageInstruction.additionalInstruction.coding.display",
+        "patternString": "מינון לפי רמות"
+      },
+      {
+        "id": "MedicationRequest.dosageInstruction.additionalInstruction.coding:azma.userSelected",
+        "path": "MedicationRequest.dosageInstruction.additionalInstruction.coding.userSelected",
+        "patternBoolean": true
+      },
+      {
+        "id": "MedicationRequest.dosageInstruction.additionalInstruction.coding:snomed",
+        "path": "MedicationRequest.dosageInstruction.additionalInstruction.coding",
+        "sliceName": "snomed",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "MedicationRequest.dosageInstruction.additionalInstruction.coding:snomed.system",
+        "path": "MedicationRequest.dosageInstruction.additionalInstruction.coding.system",
+        "patternUri": "http://snomed.info/sct"
+      },
+      {
+        "id": "MedicationRequest.dosageInstruction.additionalInstruction.coding:snomed.code",
+        "path": "MedicationRequest.dosageInstruction.additionalInstruction.coding.code",
+        "patternCode": "421769005"
+      },
+      {
+        "id": "MedicationRequest.dosageInstruction.additionalInstruction.coding:snomed.display",
+        "path": "MedicationRequest.dosageInstruction.additionalInstruction.coding.display",
+        "patternString": "Follow directions (qualifier value)"
+      },
+      {
+        "id": "MedicationRequest.dosageInstruction.timing.repeat.bounds[x]",
+        "path": "MedicationRequest.dosageInstruction.timing.repeat.bounds[x]",
+        "slicing": {
+          "discriminator": [
+            {
+              "type": "type",
+              "path": "$this"
+            }
+          ],
+          "ordered": false,
+          "rules": "open"
+        }
+      },
+      {
+        "id": "MedicationRequest.dosageInstruction.timing.repeat.bounds[x]:boundsDuration",
+        "path": "MedicationRequest.dosageInstruction.timing.repeat.bounds[x]",
+        "sliceName": "boundsDuration",
+        "type": [
+          {
+            "code": "Duration"
+          }
+        ]
+      },
+      {
+        "id": "MedicationRequest.dosageInstruction.timing.repeat.bounds[x]:boundsDuration.system",
+        "path": "MedicationRequest.dosageInstruction.timing.repeat.bounds[x].system",
+        "patternUri": "http://unitsofmeasure.org"
+      },
+      {
+        "id": "MedicationRequest.dosageInstruction.timing.repeat.period",
+        "path": "MedicationRequest.dosageInstruction.timing.repeat.period",
+        "patternDecimal": 1
+      },
+      {
+        "id": "MedicationRequest.dosageInstruction.site.coding.system",
+        "path": "MedicationRequest.dosageInstruction.site.coding.system",
+        "patternUri": "http://snomed.info/sct"
+      },
+      {
+        "id": "MedicationRequest.dosageInstruction.route.coding",
+        "path": "MedicationRequest.dosageInstruction.route.coding",
+        "slicing": {
+          "discriminator": [
+            {
+              "type": "value",
+              "path": "system"
+            }
+          ],
+          "rules": "open"
+        }
+      },
+      {
+        "id": "MedicationRequest.dosageInstruction.route.coding:snomed",
+        "path": "MedicationRequest.dosageInstruction.route.coding",
+        "sliceName": "snomed",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "MedicationRequest.dosageInstruction.route.coding:snomed.system",
+        "path": "MedicationRequest.dosageInstruction.route.coding.system",
+        "patternUri": "http://snomed.info/sct"
+      },
+      {
+        "id": "MedicationRequest.dosageInstruction.method.coding.system",
+        "path": "MedicationRequest.dosageInstruction.method.coding.system",
+        "patternUri": "http://snomed.info/sct"
+      }
+    ]
+  }
+}

@@ -9,6 +9,9 @@ Description: "Complete example of a physician with permanent license, expertise,
 
 * identifier[enc-id].system = "http://fhir.szmc.org.il/identifier/enc-id"
 * identifier[enc-id].value = "ENC123456789"
+* identifier[enc-id].type
+  * coding.system = $il-core-id-type (exactly)
+  * coding.code = #strong-id (exactly)
 
 * identifier[il-id].system = $il-id
 * identifier[il-id].value = "000000018"
@@ -64,6 +67,9 @@ Description: "Example of a nurse with temporary permit and temporary practitione
 
 * identifier[enc-id].system = "http://fhir.szmc.org.il/identifier/enc-id"
 * identifier[enc-id].value = "ENC987654321"
+* identifier[enc-id].type
+  * coding.system = $il-core-id-type (exactly)
+  * coding.code = #strong-id (exactly)
 
 * identifier[nurse-lic].system = $nurse-license-moh
 * identifier[nurse-lic].value = "54321"

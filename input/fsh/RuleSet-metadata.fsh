@@ -1,4 +1,4 @@
 RuleSet: ConformanceMetadata
-* ^version = "0.3.0"
+* ^version = "0.4.0"
 * ^publisher = "Shaare Zedek Medical Center"
-* ^date = "2025-11-18"
+* ^date = "2026-01-13"

@@ -30,3 +30,4 @@ Description: "SZMC PractitionerRole profile based on the ILCore PractitionerRole
 * code.coding[tafkid].system = "http://fhir.szmc.org.il/cs/tafkid" (exactly)
 * code.coding[tafkid].code 1..1
 * code.coding[tafkid].display 1..1
+* insert ConformanceMetadata

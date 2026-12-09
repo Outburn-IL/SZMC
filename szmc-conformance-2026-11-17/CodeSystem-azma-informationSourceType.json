@@ -1,0 +1,59 @@
+{
+  "resourceType": "CodeSystem",
+  "id": "azma-informationSourceType",
+  "url": "http://fhir.szmc.org.il/CodeSystem/azma-informationSourceType",
+  "name": "AzmaInformationSourceType",
+  "title": "AZMA who gave the information on the patient's behalf (makor_meida_id)",
+  "status": "draft",
+  "publisher": "Shaare Zedek Medical Center",
+  "language": "he",
+  "caseSensitive": true,
+  "content": "complete",
+  "count": 11,
+  "concept": [
+    {
+      "code": "1",
+      "display": "המטופל/ת"
+    },
+    {
+      "code": "2",
+      "display": "הורה"
+    },
+    {
+      "code": "3",
+      "display": "בן/בת"
+    },
+    {
+      "code": "4",
+      "display": "מטפל/ת"
+    },
+    {
+      "code": "6",
+      "display": "תיק אשפוז"
+    },
+    {
+      "code": "7",
+      "display": "בן/בת זוג"
+    },
+    {
+      "code": "8",
+      "display": "אח/אחות"
+    },
+    {
+      "code": "9",
+      "display": "מכתב הפניה"
+    },
+    {
+      "code": "10",
+      "display": "מלווה"
+    },
+    {
+      "code": "11",
+      "display": "סבא/סבתא"
+    },
+    {
+      "code": "100",
+      "display": "אחר"
+    }
+  ]
+}

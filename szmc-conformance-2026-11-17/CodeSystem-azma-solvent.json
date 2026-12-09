@@ -1,0 +1,31 @@
+{
+  "resourceType": "CodeSystem",
+  "id": "azma-solvent",
+  "url": "http://fhir.szmc.org.il/CodeSystem/azma-solvent",
+  "name": "AzmaSolvent",
+  "title": "AZMA solvents (kod_memis)",
+  "status": "draft",
+  "publisher": "Shaare Zedek Medical Center",
+  "language": "he",
+  "caseSensitive": true,
+  "content": "complete",
+  "count": 4,
+  "concept": [
+    {
+      "code": "1",
+      "display": "Dex 5%"
+    },
+    {
+      "code": "3",
+      "display": "NaCL 0.9%"
+    },
+    {
+      "code": "4",
+      "display": "Hartman"
+    },
+    {
+      "code": "5",
+      "display": "Pure"
+    }
+  ]
+}

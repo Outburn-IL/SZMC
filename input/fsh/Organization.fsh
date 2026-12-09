@@ -19,4 +19,4 @@ Description: "SZMC Organization profile based on the ILCore Organization profile
 * type.coding[szmc-dep].system = "http://fhir.szmc.org.il/cs/dept-id" (exactly)
 * type.coding[szmc-dep].code 1..1
 * type.coding[szmc-dep].display 1..1
-
+* insert ConformanceMetadata

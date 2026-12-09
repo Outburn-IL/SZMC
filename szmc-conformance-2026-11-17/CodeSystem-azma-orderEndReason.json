@@ -1,0 +1,39 @@
+{
+  "resourceType": "CodeSystem",
+  "id": "azma-orderEndReason",
+  "url": "http://fhir.szmc.org.il/CodeSystem/azma-orderEndReason",
+  "name": "AzmaOrderEndReason",
+  "title": "AZMA order end reasons (mrk_sibot_sium)",
+  "status": "draft",
+  "publisher": "Shaare Zedek Medical Center",
+  "language": "he",
+  "caseSensitive": true,
+  "content": "complete",
+  "count": 6,
+  "concept": [
+    {
+      "code": "1",
+      "display": "גמר טיפול"
+    },
+    {
+      "code": "2",
+      "display": "חוסר תגובה"
+    },
+    {
+      "code": "7",
+      "display": "תופעות לוואי"
+    },
+    {
+      "code": "8",
+      "display": "רגישות"
+    },
+    {
+      "code": "9",
+      "display": "סיום פקודת אב"
+    },
+    {
+      "code": "99",
+      "display": "אחר"
+    }
+  ]
+}

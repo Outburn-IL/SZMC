@@ -1,0 +1,23 @@
+{
+  "resourceType": "CodeSystem",
+  "id": "azma-preOpPhysicianRole",
+  "url": "http://fhir.szmc.org.il/CodeSystem/azma-preOpPhysicianRole",
+  "name": "AzmaPreOpPhysicianRole",
+  "title": "AZMA pre-op documenting physician role (sug_rofe)",
+  "status": "draft",
+  "publisher": "Shaare Zedek Medical Center",
+  "language": "he",
+  "caseSensitive": true,
+  "content": "complete",
+  "count": 2,
+  "concept": [
+    {
+      "code": "r",
+      "display": "רופא"
+    },
+    {
+      "code": "m",
+      "display": "מרדים"
+    }
+  ]
+}

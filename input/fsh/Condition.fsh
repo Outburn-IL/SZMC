@@ -41,7 +41,6 @@ Description: "SZMC Condition profile based on IL Core Condition"
     hl7 0..1 and
     szmc 0..1
 * clinicalStatus.coding[hl7].system = "http://terminology.hl7.org/CodeSystem/condition-clinical" (exactly)
-* clinicalStatus.coding[hl7].code from http://hl7.org/fhir/ValueSet/condition-clinical (required)
 * clinicalStatus.coding[szmc].system = "http://fhir.szmc.org.il/cs/avhana-clinical-status" (exactly)
 * clinicalStatus.coding[szmc].userSelected 1..1
 * clinicalStatus.coding[szmc].userSelected = true (exactly)
@@ -54,7 +53,6 @@ Description: "SZMC Condition profile based on IL Core Condition"
     szmc 0..1 and
     unk 0..1
 * verificationStatus.coding[hl7].system = "http://terminology.hl7.org/CodeSystem/condition-ver-status" (exactly)
-* verificationStatus.coding[hl7].code from http://hl7.org/fhir/ValueSet/condition-ver-status (required)
 * verificationStatus.coding[szmc].system = "http://fhir.szmc.org.il/cs/avhana-ver-status" (exactly)
 * verificationStatus.coding[unk].system = "http://terminology.hl7.org/CodeSystem/data-absent-reason" (exactly)
 * verificationStatus.coding[unk].code = #not-asked (exactly)
@@ -68,7 +66,7 @@ Description: "SZMC Condition profile based on IL Core Condition"
     szmc 0..1
 * category[ilcore] from http://fhir.health.gov.il/ValueSet/il-core-condition-category (required)
 * category[szmc] from SZMCConditionEncounterStageVS (required)
-* category[szmc].coding.system = "http://fhir.szmc.org.il/cs/szmc-condition-encounter-stage" (exactly)
+// * category[szmc].coding.system = "http://fhir.szmc.org.il/cs/szmc-condition-encounter-stage" (exactly)
 
 * severity.coding ^slicing.discriminator.type = #value
 * severity.coding ^slicing.discriminator.path = "system"
@@ -76,7 +74,7 @@ Description: "SZMC Condition profile based on IL Core Condition"
 * severity.coding contains
     generic 0..1 and
     local 0..1
-* severity.coding[generic].code from http://hl7.org/fhir/ValueSet/condition-severity (preferred)
+* severity.coding[generic].system = "http://snomed.info/sct" (exactly)
 * severity.coding[local].system = "http://fhir.szmc.org.il/cs/condition-severity-local" (exactly)
 
 * code 1..1
@@ -86,7 +84,8 @@ Description: "SZMC Condition profile based on IL Core Condition"
 * code.coding contains
     snomed 0..1 and
     // icd9 0..1 and
-    szmc 0..1
+    szmc 0..1 and
+    szmc-unique 0..1
 * code.coding[snomed].system 1..1
 * code.coding[snomed].system = "http://snomed.info/sct" (exactly)
 * code.coding[snomed].code 1..1
@@ -96,7 +95,11 @@ Description: "SZMC Condition profile based on IL Core Condition"
 * code.coding[szmc].system 1..1
 * code.coding[szmc].system = "http://fhir.szmc.org.il/cs/avhana-code" (exactly)
 * code.coding[szmc].code 1..1
-
+* code.coding[szmc-unique].system 1..1
+* code.coding[szmc-unique].system = "http://fhir.szmc.org.il/cs/unique-avhana-code" (exactly)
+* code.coding[szmc-unique].userSelected 1..1
+* code.coding[szmc-unique].userSelected = true (exactly)
+* code.coding[szmc-unique].code 1..1
 * bodySite.coding.system = "http://fhir.szmc.org.il/cs/condition-location" (exactly)
 
 * subject 1..1
@@ -104,3 +107,4 @@ Description: "SZMC Condition profile based on IL Core Condition"
 * recordedDate 1..1
 
 * recorder 1..1
+* insert ConformanceMetadata

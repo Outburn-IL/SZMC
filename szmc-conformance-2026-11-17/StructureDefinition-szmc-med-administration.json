@@ -1,0 +1,166 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "szmc-med-administration",
+  "url": "http://fhir.szmc.org.il/StructureDefinition/szmc-med-administration",
+  "name": "SzmcMedicationAdministration",
+  "title": "SZMC Medication Administration (MedicationAdministration)",
+  "status": "draft",
+  "publisher": "Shaare Zedek Medical Center",
+  "description": "Nurse administration of an inpatient medication order (AZMA mr_ahayot_pkudot + mr_tliyat_sakiot for fluids); HDP medications bucket",
+  "fhirVersion": "4.0.1",
+  "kind": "resource",
+  "abstract": false,
+  "type": "MedicationAdministration",
+  "baseDefinition": "http://hdp.fhir.health.gov.il/StructureDefinition/il-hdp-medication-administration",
+  "derivation": "constraint",
+  "differential": {
+    "element": [
+      {
+        "id": "MedicationAdministration.identifier.type.coding.system",
+        "path": "MedicationAdministration.identifier.type.coding.system",
+        "patternUri": "http://fhir.health.gov.il/cs/il-core-identifier-type"
+      },
+      {
+        "id": "MedicationAdministration.identifier.type.coding.code",
+        "path": "MedicationAdministration.identifier.type.coding.code",
+        "patternCode": "strong-id"
+      },
+      {
+        "id": "MedicationAdministration.identifier.type.coding.display",
+        "path": "MedicationAdministration.identifier.type.coding.display",
+        "patternString": "Strong Identifier"
+      },
+      {
+        "id": "MedicationAdministration.identifier.system",
+        "path": "MedicationAdministration.identifier.system",
+        "patternUri": "http://fhir.szmc.org.il/identifier/medication-administration"
+      },
+      {
+        "id": "MedicationAdministration.statusReason.coding.system",
+        "path": "MedicationAdministration.statusReason.coding.system",
+        "patternUri": "http://fhir.szmc.org.il/CodeSystem/azma-notGivenReason"
+      },
+      {
+        "id": "MedicationAdministration.category.coding.system",
+        "path": "MedicationAdministration.category.coding.system",
+        "patternUri": "http://fhir.health.gov.il/cs/il-core-medication-request-category"
+      },
+      {
+        "id": "MedicationAdministration.category.coding.code",
+        "path": "MedicationAdministration.category.coding.code",
+        "patternCode": "inpatient"
+      },
+      {
+        "id": "MedicationAdministration.category.coding.display",
+        "path": "MedicationAdministration.category.coding.display",
+        "patternString": "Inpatient"
+      },
+      {
+        "id": "MedicationAdministration.medication[x]",
+        "path": "MedicationAdministration.medication[x]",
+        "slicing": {
+          "discriminator": [
+            {
+              "type": "type",
+              "path": "$this"
+            }
+          ],
+          "ordered": false,
+          "rules": "open"
+        }
+      },
+      {
+        "id": "MedicationAdministration.medication[x]:medicationCodeableConcept",
+        "path": "MedicationAdministration.medication[x]",
+        "sliceName": "medicationCodeableConcept",
+        "type": [
+          {
+            "code": "CodeableConcept"
+          }
+        ]
+      },
+      {
+        "id": "MedicationAdministration.medication[x]:medicationCodeableConcept.coding",
+        "path": "MedicationAdministration.medication[x].coding",
+        "slicing": {
+          "discriminator": [
+            {
+              "type": "value",
+              "path": "system"
+            }
+          ],
+          "rules": "open"
+        }
+      },
+      {
+        "id": "MedicationAdministration.medication[x]:medicationCodeableConcept.coding:azma",
+        "path": "MedicationAdministration.medication[x].coding",
+        "sliceName": "azma",
+        "min": 1,
+        "max": "1"
+      },
+      {
+        "id": "MedicationAdministration.medication[x]:medicationCodeableConcept.coding:azma.system",
+        "path": "MedicationAdministration.medication[x].coding.system",
+        "min": 1,
+        "patternUri": "http://fhir.szmc.org.il/CodeSystem/azma-drug"
+      },
+      {
+        "id": "MedicationAdministration.medication[x]:medicationCodeableConcept.coding:azma.code",
+        "path": "MedicationAdministration.medication[x].coding.code",
+        "min": 1
+      },
+      {
+        "id": "MedicationAdministration.medication[x]:medicationCodeableConcept.coding:snomed",
+        "path": "MedicationAdministration.medication[x].coding",
+        "sliceName": "snomed",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "MedicationAdministration.medication[x]:medicationCodeableConcept.coding:snomed.system",
+        "path": "MedicationAdministration.medication[x].coding.system",
+        "patternUri": "http://snomed.info/sct"
+      },
+      {
+        "id": "MedicationAdministration.dosage.rate[x]",
+        "path": "MedicationAdministration.dosage.rate[x]",
+        "slicing": {
+          "discriminator": [
+            {
+              "type": "type",
+              "path": "$this"
+            }
+          ],
+          "ordered": false,
+          "rules": "open"
+        }
+      },
+      {
+        "id": "MedicationAdministration.dosage.rate[x]:rateQuantity",
+        "path": "MedicationAdministration.dosage.rate[x]",
+        "sliceName": "rateQuantity",
+        "type": [
+          {
+            "code": "Quantity"
+          }
+        ]
+      },
+      {
+        "id": "MedicationAdministration.dosage.rate[x]:rateQuantity.unit",
+        "path": "MedicationAdministration.dosage.rate[x].unit",
+        "patternString": "mL/h"
+      },
+      {
+        "id": "MedicationAdministration.dosage.rate[x]:rateQuantity.system",
+        "path": "MedicationAdministration.dosage.rate[x].system",
+        "patternUri": "http://unitsofmeasure.org"
+      },
+      {
+        "id": "MedicationAdministration.dosage.rate[x]:rateQuantity.code",
+        "path": "MedicationAdministration.dosage.rate[x].code",
+        "patternCode": "mL/h"
+      }
+    ]
+  }
+}

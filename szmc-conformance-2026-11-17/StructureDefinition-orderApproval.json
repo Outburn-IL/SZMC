@@ -1,0 +1,149 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "orderApproval",
+  "url": "http://fhir.szmc.org.il/StructureDefinition/orderApproval",
+  "name": "OrderApproval",
+  "title": "orderApproval",
+  "status": "draft",
+  "publisher": "Shaare Zedek Medical Center",
+  "description": "Approval history (ishrur / 'signature on orders') of an inpatient order from mr_Ishrur_Horaot (sug_pkuda = 1): when the patient enters a new department, periodically per department policy, and for phone orders (approval by the present physician). One instance per approval; period.start = metar_rofe, period.end = adTar_rofe, the current approval has no period.end. FHIR R4 has no native element for order verification; the alternative would be one Provenance resource (agent.type=verifier) per approval.",
+  "fhirVersion": "4.0.1",
+  "kind": "complex-type",
+  "abstract": false,
+  "context": [
+    {
+      "type": "element",
+      "expression": "MedicationRequest"
+    }
+  ],
+  "type": "Extension",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Extension",
+  "derivation": "constraint",
+  "differential": {
+    "element": [
+      {
+        "id": "Extension",
+        "path": "Extension",
+        "short": "orderApproval",
+        "definition": "Approval history (ishrur / 'signature on orders') of an inpatient order from mr_Ishrur_Horaot (sug_pkuda = 1): when the patient enters a new department, periodically per department policy, and for phone orders (approval by the present physician). One instance per approval; period.start = metar_rofe, period.end = adTar_rofe, the current approval has no period.end. FHIR R4 has no native element for order verification; the alternative would be one Provenance resource (agent.type=verifier) per approval."
+      },
+      {
+        "id": "Extension.extension",
+        "path": "Extension.extension",
+        "slicing": {
+          "discriminator": [
+            {
+              "type": "value",
+              "path": "url"
+            }
+          ],
+          "rules": "open"
+        }
+      },
+      {
+        "id": "Extension.extension:approver",
+        "path": "Extension.extension",
+        "sliceName": "approver",
+        "min": 1,
+        "max": "1"
+      },
+      {
+        "id": "Extension.extension:approver.extension",
+        "path": "Extension.extension.extension",
+        "max": "0"
+      },
+      {
+        "id": "Extension.extension:approver.url",
+        "path": "Extension.extension.url",
+        "fixedUri": "approver"
+      },
+      {
+        "id": "Extension.extension:approver.value[x]",
+        "path": "Extension.extension.value[x]",
+        "type": [
+          {
+            "code": "Reference",
+            "targetProfile": [
+              "http://hl7.org/fhir/StructureDefinition/PractitionerRole"
+            ]
+          }
+        ],
+        "min": 1
+      },
+      {
+        "id": "Extension.extension:approver.value[x].reference",
+        "path": "Extension.extension.value[x].reference",
+        "min": 1
+      },
+      {
+        "id": "Extension.extension:initial",
+        "path": "Extension.extension",
+        "sliceName": "initial",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "Extension.extension:initial.extension",
+        "path": "Extension.extension.extension",
+        "max": "0"
+      },
+      {
+        "id": "Extension.extension:initial.url",
+        "path": "Extension.extension.url",
+        "fixedUri": "initial"
+      },
+      {
+        "id": "Extension.extension:initial.value[x]",
+        "path": "Extension.extension.value[x]",
+        "type": [
+          {
+            "code": "boolean"
+          }
+        ],
+        "min": 1
+      },
+      {
+        "id": "Extension.extension:period",
+        "path": "Extension.extension",
+        "sliceName": "period",
+        "min": 1,
+        "max": "1"
+      },
+      {
+        "id": "Extension.extension:period.extension",
+        "path": "Extension.extension.extension",
+        "max": "0"
+      },
+      {
+        "id": "Extension.extension:period.url",
+        "path": "Extension.extension.url",
+        "fixedUri": "period"
+      },
+      {
+        "id": "Extension.extension:period.value[x]",
+        "path": "Extension.extension.value[x]",
+        "type": [
+          {
+            "code": "Period"
+          }
+        ],
+        "min": 1
+      },
+      {
+        "id": "Extension.extension:period.value[x].start",
+        "path": "Extension.extension.value[x].start",
+        "min": 1
+      },
+      {
+        "id": "Extension.url",
+        "path": "Extension.url",
+        "fixedUri": "http://fhir.szmc.org.il/StructureDefinition/orderApproval"
+      },
+      {
+        "id": "Extension.value[x]",
+        "path": "Extension.value[x]",
+        "max": "0"
+      }
+    ]
+  }
+}

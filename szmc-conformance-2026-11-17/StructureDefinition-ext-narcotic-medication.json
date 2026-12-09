@@ -1,0 +1,52 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "ext-narcotic-medication",
+  "url": "http://fhir.szmc.org.il/StructureDefinition/ext-narcotic-medication",
+  "name": "ExtNarcoticMedication",
+  "title": "ext-narcotic-medication",
+  "status": "draft",
+  "publisher": "Shaare Zedek Medical Center",
+  "description": "Whether the medication is narcotic - a local copy of IL Core's http://fhir.health.gov.il/StructureDefinition/ext-narcotic-medication, whose context does not include MedicationStatement. Replace with the IL Core extension if IL Core widens its context",
+  "fhirVersion": "4.0.1",
+  "kind": "complex-type",
+  "abstract": false,
+  "context": [
+    {
+      "type": "element",
+      "expression": "MedicationStatement"
+    }
+  ],
+  "type": "Extension",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Extension",
+  "derivation": "constraint",
+  "differential": {
+    "element": [
+      {
+        "id": "Extension",
+        "path": "Extension",
+        "short": "ext-narcotic-medication",
+        "definition": "Whether the medication is narcotic - a local copy of IL Core's http://fhir.health.gov.il/StructureDefinition/ext-narcotic-medication, whose context does not include MedicationStatement. Replace with the IL Core extension if IL Core widens its context"
+      },
+      {
+        "id": "Extension.extension",
+        "path": "Extension.extension",
+        "max": "0"
+      },
+      {
+        "id": "Extension.url",
+        "path": "Extension.url",
+        "fixedUri": "http://fhir.szmc.org.il/StructureDefinition/ext-narcotic-medication"
+      },
+      {
+        "id": "Extension.value[x]",
+        "path": "Extension.value[x]",
+        "type": [
+          {
+            "code": "boolean"
+          }
+        ],
+        "min": 1
+      }
+    ]
+  }
+}

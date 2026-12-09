@@ -1,0 +1,23 @@
+{
+  "resourceType": "CodeSystem",
+  "id": "azma-admissionType",
+  "url": "http://fhir.szmc.org.il/CodeSystem/azma-admissionType",
+  "name": "AzmaAdmissionType",
+  "title": "AZMA admission documentation type (sug_kabala)",
+  "status": "draft",
+  "publisher": "Shaare Zedek Medical Center",
+  "language": "he",
+  "caseSensitive": true,
+  "content": "complete",
+  "count": 2,
+  "concept": [
+    {
+      "code": "1",
+      "display": "קבלת רופא"
+    },
+    {
+      "code": "2",
+      "display": "קבלת אחות"
+    }
+  ]
+}

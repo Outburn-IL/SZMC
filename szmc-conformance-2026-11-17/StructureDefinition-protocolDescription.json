@@ -1,0 +1,52 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "protocolDescription",
+  "url": "http://fhir.szmc.org.il/StructureDefinition/protocolDescription",
+  "name": "ProtocolDescription",
+  "title": "protocolDescription",
+  "status": "draft",
+  "publisher": "Shaare Zedek Medical Center",
+  "description": "Free-text description of the medication protocol, for orders that carry a protocol description but no protocol code - there is no instantiatesUri to extend, so it sits on the resource root.",
+  "fhirVersion": "4.0.1",
+  "kind": "complex-type",
+  "abstract": false,
+  "context": [
+    {
+      "type": "element",
+      "expression": "MedicationRequest"
+    }
+  ],
+  "type": "Extension",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Extension",
+  "derivation": "constraint",
+  "differential": {
+    "element": [
+      {
+        "id": "Extension",
+        "path": "Extension",
+        "short": "protocolDescription",
+        "definition": "Free-text description of the medication protocol, for orders that carry a protocol description but no protocol code - there is no instantiatesUri to extend, so it sits on the resource root."
+      },
+      {
+        "id": "Extension.extension",
+        "path": "Extension.extension",
+        "max": "0"
+      },
+      {
+        "id": "Extension.url",
+        "path": "Extension.url",
+        "fixedUri": "http://fhir.szmc.org.il/StructureDefinition/protocolDescription"
+      },
+      {
+        "id": "Extension.value[x]",
+        "path": "Extension.value[x]",
+        "type": [
+          {
+            "code": "string"
+          }
+        ],
+        "min": 1
+      }
+    ]
+  }
+}
