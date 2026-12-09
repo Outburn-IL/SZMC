@@ -34,7 +34,7 @@ Description: "Example of a burn of ear condition at SZMC"
 * category[ilcore].coding.display = "Encounter Diagnosis"
 * category[szmc].coding.system = "http://fhir.szmc.org.il/cs/szmc-condition-encounter-stage"
 * category[szmc].coding.code = #2
-* category[szmc].coding.display = "מעקב\\שחרור"
+* category[szmc].coding.display = "מעקב או שחרור"
 
 * code.coding[snomed].system = "http://snomed.info/sct"
 * code.coding[snomed].code = #39065001
